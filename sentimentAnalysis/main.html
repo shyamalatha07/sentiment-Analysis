@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>Sentiment Analysis</h2>
+
+    <textarea id="textInput" placeholder="Enter your text here..."></textarea>
+
+    <button onclick="analyzeSentiment()">Analyze</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function analyzeSentiment() {
+      const text = document.getElementById("textInput").value.toLowerCase();
+
+      if (!text.trim()) {
+        document.getElementById("result").innerHTML = "Please enter some text.";
+        return;
+      }
+
+      // Simple word-based sentiment logic
+      const positiveWords = ["good", "great", "happy", "love", "excellent", "awesome", "nice"];
+      const negativeWords = ["bad", "hate", "sad", "worst", "terrible", "angry", "poor"];
+
+      let score = 0;
+
+      positiveWords.forEach(word => {
+        if (text.includes(word)) score++;
+      });
+
+      negativeWords.forEach(word => {
+        if (text.includes(word)) score--;
+      });
+
+      let sentiment = "NEUTRAL";
+
+      if (score > 0) sentiment = "POSITIVE";
+      else if (score < 0) sentiment = "NEGATIVE";
+
+      document.getElementById("result").innerHTML =
+        `<strong>Sentiment:</strong> ${sentiment}`;
+    }
+  </script>
+
+</body>
+</html>
